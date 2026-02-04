@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Extract clean MP3 audio from video with a fast, minimalist tool. Upload once, download instantly, share with a single link.">
+    <meta name="keywords" content="video to mp3, extract audio, mp3 converter, audio ripper, video audio">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <meta property="og:title" content="ReelTone - Video to MP3 Extractor">
+    <meta property="og:description" content="Pull clean audio from video in seconds. Upload, extract, download, share.">
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:url" content="#">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ReelTone">
+    <title>ReelTone - Video to MP3 Extractor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+        <header class="hero reveal">
+            <div class="brand">ReelTone</div>
+            <h1>Pull clean audio from video in seconds.</h1>
+            <p class="lead">No accounts. No friction. Just upload a clip and get a crisp MP3 you can keep or share.</p>
+            <div class="pill-row">
+                <span class="pill">Local extraction</span>
+                <span class="pill">One-click share</span>
+                <span class="pill">MP3 ready</span>
+            </div>
+        </header>
+
+        <main class="grid">
+            <section class="panel upload-panel reveal">
+                <div class="panel-header">
+                    <h2>Drop your video</h2>
+                    <p>We’ll strip the audio and prep a clean MP3.</p>
+                </div>
+
+                <label class="dropzone" id="dropzone" for="videoInput">
+                    <input type="file" id="videoInput" accept="video/*" aria-label="Select video file">
+                    <div class="dz-content">
+                        <div class="dz-title">Click to browse or drag a file here</div>
+                        <div class="dz-sub">MP4, MOV, MKV, WEBM</div>
+                    </div>
+                </label>
+
+                <div class="file-meta hidden" id="fileMeta">
+                    <div class="file-name" id="fileName"></div>
+                    <div class="file-size" id="fileSize"></div>
+                </div>
+
+                <button id="uploadBtn" class="primary-btn" aria-label="Extract audio">
+                    <span class="btn-text">Extract Audio</span>
+                    <span class="spinner hidden"></span>
+                </button>
+                <p class="fineprint">Max file size: 250MB. Average extraction: under a minute.</p>
+            </section>
+
+            <section class="panel result-panel reveal" id="result" aria-live="polite">
+                <div class="panel-header">
+                    <h2>Your audio</h2>
+                    <p>Preview, download, or share with a single link.</p>
+                </div>
+
+                <div class="status" id="message">Upload a video to start.</div>
+
+                <div class="audio-wrap">
+                    <audio id="audioPlayer" controls preload="none"></audio>
+                </div>
+
+                <div class="action-row">
+                    <a id="downloadLink" href="#" download="reeltone-audio.mp3" class="secondary-btn">Download MP3</a>
+                    <button id="shareBtn" class="ghost-btn" aria-label="Generate shareable link">
+                        <span class="btn-text">Create Share Link</span>
+                        <span class="spinner hidden"></span>
+                    </button>
+                </div>
+
+                <div id="shareLink" class="share-link hidden"></div>
+                <div class="steps">
+                    <div class="step"><span>1</span> Upload your video</div>
+                    <div class="step"><span>2</span> We extract clean audio</div>
+                    <div class="step"><span>3</span> Download or share</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>ReelTone is a lightweight tool for quick audio pulls. Built for creators who need speed, not accounts.</p>
+            <p>© 2026 ReelTone</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
